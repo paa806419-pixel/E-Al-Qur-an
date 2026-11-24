@@ -298,6 +298,11 @@
                             <span class="hidden sm:inline">Putar Murottal</span>
                         </button>
                         
+                        <button id="copyDoaDetailBtn" onclick="copyCurrentDoa()" class="hidden px-2.5 sm:px-3.5 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-semibold rounded-xl flex items-center gap-1.5 shadow-sm transition-all active:scale-95">
+                            <i class="far fa-copy text-xs"></i>
+                            <span class="hidden sm:inline">Salin Doa</span>
+                        </button>
+
                         <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-0.5 sm:p-1 border border-slate-200 dark:border-slate-700 text-xs">
                             <button onclick="adjustFontSize(-2)" title="Kecilkan Font" class="w-6 h-6 sm:w-7 sm:h-7 hover:bg-white dark:hover:bg-slate-700 rounded-lg text-slate-600 dark:text-slate-300 font-bold transition-all">-</button>
                             <span class="px-1 sm:px-2 text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400">Ukuran</span>
@@ -395,6 +400,8 @@
         let bookmarks = [];
         let lastRead = null;
         let activeDoaCategory = 'semua';
+        let currentDoaDetail = null;
+        let currentPrayerDetail = null;
 
         /* Waktu Shalat & Audio Azan State */
         let selectedSumbarKota = '0308'; // Default Kota Padang
@@ -556,6 +563,116 @@
             }
         ];
 
+        /* Data Keutamaan & Keterangan Waktu Shalat */
+        const prayerInfoData = {
+            imsak: {
+                nama: "Waktu Imsak",
+                hukum: "Sunnah / Pengingat Menjelang Fajar (Subuh)",
+                rakaat: "Waktu menahan diri sebelum adzan Subuh (sekitar 10 menit sebelum Subuh)",
+                tentang: "Imsak secara bahasa berarti menahan diri. Dalam tradisi puasa di Indonesia, waktu Imsak merupakan penanda kehati-hatian sekitar 10 menit sebelum masuknya waktu Subuh agar umat Islam bersiap menghentikan makan dan minum sahur sebelum fajar shadiq terbit.",
+                keutamaan: [
+                    "Memberikan jeda persiapan untuk membersihkan mulut, bersiwak, dan bersiap menyambut shalat Subuh berjamaah.",
+                    "Menjaga kehati-hatian agar puasa tidak batal karena masih makan atau minum saat adzan Subuh berkumandang.",
+                    "Waktu sahur dan menjelang fajar adalah waktu mustajab untuk beristighfar dan memanjatkan doa kepada Allah SWT."
+                ],
+                dosa: "Imsak bukanlah batas wajib dimulainya puasa, melainkan waktu pengingat. Tidak ada dosa apabila seseorang masih makan atau minum di waktu Imsak selama belum masuk waktu Subuh. Namun, tetap makan dan minum dengan sengaja setelah masuk waktu Subuh (terbit fajar) membatalkan puasa dan berdosa besar jika dilakukan tanpa uzur syar'i.",
+                dalil: "\"Makan dan minumlah hingga jelas bagimu (perbedaan) antara benang putih dan benang hitam, yaitu fajar.\" (Q.S. Al-Baqarah: 187)"
+            },
+            subuh: {
+                nama: "Shalat Subuh",
+                hukum: "Fardhu 'Ain (Wajib bagi setiap Muslim)",
+                rakaat: "2 Rakaat (Disunnahkan 2 Rakaat Qabliyah Subuh sebelumnya)",
+                tentang: "Shalat Subuh dikerjakan sejak terbitnya fajar shadiq hingga menjelang matahari terbit. Shalat ini merupakan ujian keimanan yang berat bagi orang-orang munafik karena dilaksanakan di waktu manusia sedang lelap tertidur.",
+                keutamaan: [
+                    "Mendapatkan jaminan perlindungan langsung dari Allah SWT sepanjang hari bagi yang melaksanakannya berjamaah.",
+                    "Dua rakaat sunnah sebelum Subuh (Qabliyah Subuh) nilainya lebih baik daripada dunia dan seluruh seisinya.",
+                    "Disaksikan langsung oleh para malaikat malam dan malaikat siang yang bergantian tugas pada waktu fajar.",
+                    "Mendapatkan cahaya yang sempurna pada hari kiamat kelak bagi orang yang berjalan menuju masjid di kegelapan Subuh."
+                ],
+                dosa: "Meninggalkan Shalat Subuh dengan sengaja merupakan dosa besar yang sangat berat. Rasulullah SAW menyebut shalat Subuh dan Isya sebagai shalat yang paling berat bagi orang munafik. Orang yang sengaja melalaikan atau tidur hingga melewatkan Subuh tanpa usaha bangun diancam dengan siksa neraka dan dicabut keberkahan harinya.",
+                dalil: "\"Barangsiapa yang shalat Subuh, maka ia berada dalam jaminan Allah.\" (H.R. Muslim)"
+            },
+            terbit: {
+                nama: "Waktu Terbit Matahari (Syuruq)",
+                hukum: "Waktu Terlarang untuk Shalat Sunnah Mutlak",
+                rakaat: "Bukan waktu shalat wajib (Batas akhir waktu Shalat Subuh)",
+                tentang: "Waktu Terbit (Syuruq) menandai berakhirnya waktu Shalat Subuh. Pada saat matahari tepat sedang terbit hingga naik setinggi tombak (sekitar 15-20 menit setelah terbit), umat Islam dilarang mengerjakan shalat sunnah mutlak.",
+                keutamaan: [
+                    "Barangsiapa shalat Subuh berjamaah lalu duduk berdzikir hingga matahari terbit kemudian melaksanakan shalat 2 rakaat (Isyraq/Dhuha awal), baginya pahala seperti haji dan umrah yang sempurna.",
+                    "Menjadi pengingat disiplin waktu bagi seorang Muslim agar tidak menunda-nunda Shalat Subuh hingga matahari terbit."
+                ],
+                dosa: "Sengaja menunda Shalat Subuh hingga masuk waktu matahari terbit (Syuruq) tanpa alasan syar'i (seperti tertidur yang tidak disengaja atau lupa) adalah dosa besar karena telah mengeluarkan shalat fardhu dari waktunya. Wajib segera mengqadha shalat Subuh tersebut disertai taubat nasuha.",
+                dalil: "\"Celakalah orang-orang yang shalat, (yaitu) orang-orang yang lalai terhadap shalatnya.\" (Q.S. Al-Ma'un: 4-5)"
+            },
+            dhuha: {
+                nama: "Waktu Shalat Dhuha",
+                hukum: "Sunnah Muakkadah (Sangat Dianjurkan)",
+                rakaat: "Minimal 2 Rakaat, umumnya 4 hingga 8 Rakaat (maksimal 12 Rakaat)",
+                tentang: "Shalat Dhuha adalah shalat sunnah yang dikerjakan pada waktu pagi setelah matahari naik setinggi tombak (sekitar 15-20 menit setelah terbit) hingga menjelang waktu zawal (sebelum masuk waktu Dzuhur).",
+                keutamaan: [
+                    "Menjadi sedekah bagi seluruh 360 persendian tubuh manusia yang wajib disyukuri setiap harinya.",
+                    "Allah SWT menjamin akan mencukupi segala kebutuhan hidup orang yang menjaga shalat Dhuha hingga sore hari.",
+                    "Termasuk amalan para Awwabin (orang-orang yang senantiasa kembali dan bertaubat kepada Allah).",
+                    "Membuka pintu keberkahan rezeki dan ketenangan jiwa di tengah kesibukan aktivitas pagi."
+                ],
+                dosa: "Karena hukumnya sunnah muakkadah, meninggalkan Shalat Dhuha tidak berdosa. Namun, seorang Muslim yang meninggalkannya akan kehilangan keutamaan besar dan pahala sedekah atas seluruh persendian tubuhnya pada hari itu.",
+                dalil: "\"Pada setiap persendian kalian di setiap pagi terdapat kewajiban sedekah... dan semua itu dapat tercukupi dengan dua rakaat shalat Dhuha.\" (H.R. Muslim)"
+            },
+            dzuhur: {
+                nama: "Shalat Dzuhur",
+                hukum: "Fardhu 'Ain (Wajib bagi setiap Muslim)",
+                rakaat: "4 Rakaat (Disunnahkan 2 atau 4 Rakaat Qabliyah dan 2 Rakaat Ba'diyah)",
+                tentang: "Shalat Dzuhur adalah shalat wajib yang dikerjakan di tengah hari ketika matahari mulai tergelincir dari titik kulminasi (tengah langit) ke arah barat hingga bayangan suatu benda sama panjang dengan bendanya. Shalat ini menjadi jeda spiritual di tengah puncak kesibukan kerja dan urusan duniawi.",
+                keutamaan: [
+                    "Waktu dibukanya pintu-pintu langit sehingga amal shalih yang dikerjakan pada saat itu diangkat langsung ke hadapan Allah SWT.",
+                    "Menjaga 4 rakaat sebelum Dzuhur dan 4 rakaat sesudahnya membuat Allah mengharamkan jasad pelakunya dari sentuhan api neraka.",
+                    "Menjadi penyejuk jiwa dan penghapus dosa-dosa kecil yang terjadi di antara waktu Subuh hingga siang hari.",
+                    "Melatih ketaatan untuk mengutamakan panggilan Allah di atas kesibukan pekerjaan, perniagaan, maupun jabatan."
+                ],
+                dosa: "Meninggalkan Shalat Dzuhur dengan sengaja termasuk dosa besar yang sangat berat di sisi Allah SWT, bahkan para ulama menyebut dosa meninggalkan satu shalat fardhu dengan sengaja lebih besar daripada dosa berzina, mencuri, atau meminum khamr. Pelakunya terancam siksa neraka Saqar, terputus dari perlindungan Allah, dan amal ibadah lainnya terancam tertolak jika tidak segera bertaubat.",
+                dalil: "\"Sesungguhnya saat itu (waktu zawal/Dzuhur) pintu-pintu langit dibuka, maka aku suka jika amal shalihku naik pada saat itu.\" (H.R. Tirmidzi)"
+            },
+            ashar: {
+                nama: "Shalat Ashar",
+                hukum: "Fardhu 'Ain (Wajib bagi setiap Muslim - Shalat Wustha)",
+                rakaat: "4 Rakaat (Disunnahkan 4 Rakaat Qabliyah sebelum Ashar)",
+                tentang: "Shalat Ashar adalah shalat wajib pada sore hari sejak panjang bayangan benda melebihi ukuran aslinya hingga menjelang matahari terbenam. Mayoritas ulama menegaskan bahwa Shalat Ashar adalah 'Shalat Wustha' (shalat pertengahan) yang diperintahkan secara khusus dalam Al-Qur'an untuk dijaga.",
+                keutamaan: [
+                    "Barangsiapa menjaga Shalat Subuh dan Ashar (Al-Bardain), maka Allah SWT menjamin ia akan masuk surga.",
+                    "Disaksikan langsung oleh para malaikat yang turun dan naik melaporkan keadaan hamba-hamba Allah di waktu sore.",
+                    "Mendapatkan pahala dua kali lipat bagi yang istiqamah menjaganya di tengah kelelahan aktivitas sore hari."
+                ],
+                dosa: "Meninggalkan Shalat Ashar dengan sengaja memiliki ancaman yang sangat mengerikan. Rasulullah SAW bersabda bahwa orang yang meninggalkan Shalat Ashar, maka terhapuslah seluruh amal ibadahnya, dan perumpamaannya seperti orang yang kehilangan seluruh keluarga dan harta bendanya.",
+                dalil: "\"Barangsiapa yang meninggalkan shalat Ashar, maka terhapuslah amalannya.\" (H.R. Bukhari)"
+            },
+            maghrib: {
+                nama: "Shalat Maghrib",
+                hukum: "Fardhu 'Ain (Wajib bagi setiap Muslim)",
+                rakaat: "3 Rakaat (Disunnahkan 2 Rakaat Ba'diyah Maghrib sesudahnya)",
+                tentang: "Shalat Maghrib dikerjakan sesaat setelah piringan matahari terbenam sepenuhnya di ufuk barat hingga hilangnya mega merah (syafaq) di langit. Waktu Maghrib relatif singkat sehingga sangat dianjurkan untuk segera dikerjakan di awal waktu.",
+                keutamaan: [
+                    "Menjadi shalat penutup siang sekaligus pembuka malam yang penuh keberkahan dan ampunan.",
+                    "Mengerjakannya di awal waktu menunjukkan kesigapan seorang mukmin dalam menyambut seruan Allah SWT.",
+                    "Menjaga 2 rakaat sunnah Ba'diyah Maghrib menjadi bagian dari 12 rakaat shalat rawatib yang berhadiah dibangunkan rumah di surga."
+                ],
+                dosa: "Sengaja meninggalkan Shalat Maghrib atau menunda-nundanya tanpa alasan hingga mega merah hilang (masuk waktu Isya) merupakan dosa besar. Mengabaikan kewajiban shalat lima waktu menyebabkan seseorang kehilangan identitas keislamannya dalam amal dan diancam azab pedih di alam kubur maupun akhirat.",
+                dalil: "\"Peliharalah semua shalat(mu), dan (peliharalah) shalat wusthaa. Berdirilah untuk Allah (dalam shalatmu) dengan khusyu'.\" (Q.S. Al-Baqarah: 238)"
+            },
+            isya: {
+                nama: "Shalat Isya",
+                hukum: "Fardhu 'Ain (Wajib bagi setiap Muslim)",
+                rakaat: "4 Rakaat (Disunnahkan 2 Rakaat Ba'diyah Isya dan Shalat Witir)",
+                tentang: "Shalat Isya dilaksanakan sejak hilangnya mega merah di langit barat hingga pertengahan malam (atau menjelang terbit fajar Subuh dalam kondisi darurat). Shalat ini menutup rangkaian shalat fardhu harian sebelum beristirahat malam.",
+                keutamaan: [
+                    "Melaksanakan Shalat Isya secara berjamaah pahalanya setara dengan mengerjakan shalat sunnah selama setengah malam penuh.",
+                    "Jika dilanjutkan dengan Shalat Subuh berjamaah, maka dicatat seperti melaksanakan shalat sepanjang malam suntuk.",
+                    "Menjadi bukti keimanan sejati dan pembersih diri dari sifat kemunafikan."
+                ],
+                dosa: "Meninggalkan Shalat Isya dengan sengaja termasuk dosa besar yang sangat berat. Rasulullah SAW menegaskan bahwa shalat Isya dan Subuh adalah shalat yang paling berat bagi orang munafik. Kelalaian ini mendatangkan murka Allah, kesempitan hati, serta ancaman siksa neraka.",
+                dalil: "\"Barangsiapa yang shalat Isya berjamaah, maka seakan-akan ia telah shalat setengah malam.\" (H.R. Muslim)"
+            }
+        };
+
         const API_SURAH_LIST = 'https://equran.id/api/v2/surat';
         const API_SURAH_DETAIL = 'https://equran.id/api/v2/surat/';
 
@@ -575,12 +692,13 @@
             const isDesktop = window.innerWidth >= 768;
             const placeholder = document.getElementById('emptyDetailPlaceholder');
             const contentWrapper = document.getElementById('detailContentWrapper');
+            const hasActiveDetail = currentSurahDetail || currentDoaDetail || currentPrayerDetail;
 
             if (isDesktop) {
                 document.getElementById('leftPanel').classList.remove('hidden');
                 document.getElementById('detailView').classList.remove('hidden');
                 
-                if (!currentSurahDetail) {
+                if (!hasActiveDetail) {
                     placeholder.classList.remove('hidden');
                     contentWrapper.classList.add('hidden');
                 } else {
@@ -590,7 +708,7 @@
             } else {
                 placeholder.classList.add('hidden');
                 contentWrapper.classList.remove('hidden');
-                if (!currentSurahDetail) {
+                if (!hasActiveDetail) {
                     document.getElementById('detailView').classList.add('hidden');
                     document.getElementById('leftPanel').classList.remove('hidden');
                 }
@@ -694,22 +812,128 @@
 
             list.forEach(p => {
                 const timeStr = jadwal[p.key] || '--:--';
+                const isSelected = currentPrayerDetail && currentPrayerDetail.key === p.key;
                 const card = document.createElement('div');
                 card.id = `prayerCard-${p.key}`;
-                card.className = "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-2.5 sm:p-3 rounded-xl shadow-sm flex items-center justify-between transition-all";
+                card.onclick = () => openPrayerDetail(p.key, timeStr);
+                card.className = `bg-white dark:bg-slate-800 border ${isSelected ? 'border-emerald-500 ring-2 ring-emerald-500/40' : 'border-slate-200 dark:border-slate-700'} p-2.5 sm:p-3 rounded-xl shadow-sm flex items-center justify-between cursor-pointer hover:border-emerald-500 hover:shadow-md active:scale-[0.98] transition-all`;
                 card.innerHTML = `
-                    <div class="flex items-center space-x-2">
+                    <div class="flex items-center space-x-2 min-w-0">
                         <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-50 dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-xs shrink-0">
                             <i class="fas ${p.icon}"></i>
                         </div>
-                        <div>
-                            <p class="text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400">${p.label}</p>
+                        <div class="truncate">
+                            <p class="text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">${p.label}</p>
                             <p class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">${timeStr}</p>
                         </div>
                     </div>
+                    <i class="fas fa-chevron-right text-[10px] text-slate-400 shrink-0 ml-1"></i>
                 `;
                 prayerGrid.appendChild(card);
             });
+        }
+
+        /* Buka Detail Waktu Shalat, Keutamaan & Dosa Bila Ditinggalkan (Berlaku di Desktop/Laptop & Android) */
+        function openPrayerDetail(key, timeStr) {
+            const info = prayerInfoData[key];
+            if (!info) return;
+
+            currentSurahDetail = null;
+            currentDoaDetail = null;
+            currentPrayerDetail = { key, timeStr, ...info };
+            stopGlobalAudio();
+
+            document.getElementById('detailSurahTitle').innerText = `${info.nama} (${timeStr} WIB)`;
+            document.getElementById('detailSurahSub').innerText = `${info.hukum}`;
+
+            document.getElementById('fullAudioBtn').classList.add('hidden');
+            document.getElementById('copyDoaDetailBtn').classList.add('hidden');
+            document.getElementById('bismillahContainer').classList.add('hidden');
+
+            const keutamaanHtml = info.keutamaan.map((item, idx) => `
+                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    <span class="w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-900/70 text-emerald-700 dark:text-emerald-300 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            const container = document.getElementById('ayatContainer');
+            container.innerHTML = `
+                <!-- Header Ringkasan Waktu Shalat -->
+                <div class="bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-800 text-white p-5 sm:p-6 rounded-2xl shadow-md relative overflow-hidden">
+                    <div class="absolute -right-4 -bottom-6 opacity-10 text-8xl pointer-events-none">
+                        <i class="fas fa-mosque"></i>
+                    </div>
+                    <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <span class="px-2.5 py-0.5 bg-amber-400/20 text-amber-300 border border-amber-300/30 rounded-md text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
+                                ${info.hukum}
+                            </span>
+                            <h3 class="text-lg sm:text-2xl font-bold mt-2">${info.nama}</h3>
+                            <p class="text-xs sm:text-sm text-emerald-100 mt-1 flex items-center gap-1.5">
+                                <i class="fas fa-layer-group text-amber-300"></i>
+                                <span>${info.rakaat}</span>
+                            </p>
+                        </div>
+                        <div class="bg-black/25 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15 text-center shrink-0">
+                            <p class="text-[10px] uppercase tracking-wider text-emerald-200">Jadwal Hari Ini</p>
+                            <p class="text-xl sm:text-2xl font-bold font-mono text-amber-300">${timeStr}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tentang Shalat -->
+                <div class="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-2.5">
+                    <div class="flex items-center gap-2 text-emerald-800 dark:text-emerald-400 font-bold text-sm sm:text-base">
+                        <div class="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center text-xs">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h4>Tentang ${info.nama}</h4>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        ${info.tentang}
+                    </p>
+                    <div class="mt-3 p-3.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border-l-4 border-emerald-500 text-xs sm:text-sm italic text-emerald-900 dark:text-emerald-200">
+                        ${info.dalil}
+                    </div>
+                </div>
+
+                <!-- Keutamaan -->
+                <div class="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-3">
+                    <div class="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold text-sm sm:text-base">
+                        <div class="w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-950/60 flex items-center justify-center text-xs">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h4>Keutamaan ${info.nama}</h4>
+                    </div>
+                    <ul class="space-y-2.5">
+                        ${keutamaanHtml}
+                    </ul>
+                </div>
+
+                <!-- Keterangan & Dosa Bila Ditinggalkan -->
+                <div class="bg-red-50/70 dark:bg-red-950/25 p-4 sm:p-6 rounded-2xl shadow-sm border border-red-200 dark:border-red-900/50 space-y-2.5">
+                    <div class="flex items-center gap-2 text-red-700 dark:text-red-400 font-bold text-sm sm:text-base">
+                        <div class="w-7 h-7 rounded-lg bg-red-100 dark:bg-red-900/60 flex items-center justify-center text-xs">
+                            <i class="fas fa-triangle-exclamation"></i>
+                        </div>
+                        <h4>Keterangan & Dosa Bila Ditinggalkan</h4>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        ${info.dosa}
+                    </p>
+                </div>
+            `;
+
+            if (currentPrayerData) {
+                renderPrayerGrid(currentPrayerData);
+            }
+            checkScreenLayout();
+
+            if (window.innerWidth < 768) {
+                document.getElementById('leftPanel').classList.add('hidden');
+                document.getElementById('detailView').classList.remove('hidden');
+            }
         }
 
         function startPrayerCountdown(jadwal) {
@@ -865,25 +1089,188 @@
             }
 
             data.forEach(doa => {
+                const isSelectedDesktop = currentDoaDetail && currentDoaDetail.id === doa.id;
                 const card = document.createElement('div');
-                card.className = "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/80 p-3 sm:p-3.5 rounded-xl shadow-sm space-y-2 hover:border-emerald-500/50 transition-colors";
+                card.className = `bg-white dark:bg-slate-800 border ${isSelectedDesktop ? 'md:border-emerald-500 md:ring-2 md:ring-emerald-500/30' : 'border-slate-200 dark:border-slate-700/80'} p-3 sm:p-3.5 rounded-xl shadow-sm space-y-2 hover:border-emerald-500 transition-all md:cursor-pointer`;
+                
+                card.onclick = () => {
+                    if (window.innerWidth >= 768) {
+                        openDoaDetailDesktop(doa.id);
+                    }
+                };
+
                 card.innerHTML = `
-                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700/60 pb-1.5">
-                        <div class="flex items-center gap-1.5 min-w-0">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
-                            <h3 class="font-bold text-xs text-slate-800 dark:text-slate-100 truncate">${doa.judul}</h3>
+                    <div class="flex items-center justify-between md:border-none border-b border-slate-100 dark:border-slate-700/60 md:pb-0 pb-1.5">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-2 h-2 rounded-full ${isSelectedDesktop ? 'bg-emerald-500' : 'bg-amber-400'} shrink-0"></span>
+                            <div class="truncate">
+                                <h3 class="font-bold text-xs text-slate-800 dark:text-slate-100 truncate">${doa.judul}</h3>
+                                <p class="hidden md:block text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">${doa.sumber}</p>
+                            </div>
                         </div>
-                        <button onclick="copyText('${doa.judul}\\n\\n${doa.arab}\\n\\n${doa.latin}\\n\\n${doa.terjemahan}')" title="Salin Doa" class="text-slate-400 hover:text-emerald-600 text-xs p-1 shrink-0">
-                            <i class="far fa-copy"></i>
-                        </button>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button onclick="event.stopPropagation(); copyDoaItem(${doa.id}, 'arab')" title="Salin Huruf Arab" class="px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 text-[10px] font-semibold">
+                                Arab
+                            </button>
+                            <button onclick="event.stopPropagation(); copyDoaItem(${doa.id}, 'arti')" title="Salin Arti" class="px-1.5 py-0.5 rounded bg-amber-50 dark:bg-slate-700 text-amber-700 dark:text-amber-300 hover:bg-amber-100 text-[10px] font-semibold">
+                                Arti
+                            </button>
+                            <button onclick="event.stopPropagation(); copyDoaItem(${doa.id}, 'all')" title="Salin Semua" class="text-slate-400 hover:text-emerald-600 text-xs p-1">
+                                <i class="far fa-copy"></i>
+                            </button>
+                            <i class="hidden md:inline-block fas fa-chevron-right text-[10px] text-slate-400"></i>
+                        </div>
                     </div>
-                    <p class="quran-text text-right text-slate-900 dark:text-slate-100 font-bold text-sm sm:text-base md:text-lg leading-loose">${doa.arab}</p>
-                    <p class="text-[10px] sm:text-[11px] text-emerald-700 dark:text-emerald-400 font-medium italic">${doa.latin}</p>
-                    <p class="text-[10px] sm:text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed font-sans">"${doa.terjemahan}"</p>
-                    <div class="pt-0.5 text-[9px] text-slate-400 text-right font-medium">Sumber: ${doa.sumber}</div>
+                    <!-- Konten ringkas tetap tampil di Mobile, disembunyikan di Laptop karena tampil besar di panel kanan -->
+                    <div class="md:hidden space-y-2 select-text">
+                        <p class="quran-text text-right text-slate-900 dark:text-slate-100 font-bold text-sm sm:text-base leading-loose">${doa.arab}</p>
+                        <p class="text-[10px] sm:text-[11px] text-emerald-700 dark:text-emerald-400 font-medium italic">${doa.latin}</p>
+                        <p class="text-[10px] sm:text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed font-sans">"${doa.terjemahan}"</p>
+                        <div class="pt-0.5 text-[9px] text-slate-400 text-right font-medium">Sumber: ${doa.sumber}</div>
+                    </div>
                 `;
                 container.appendChild(card);
             });
+        }
+
+        /* Buka Detail Doa di Panel Kanan Khusus Tampilan Laptop/Desktop */
+        function openDoaDetailDesktop(doaId) {
+            const doa = doaData.find(d => d.id === doaId);
+            if (!doa) return;
+
+            currentSurahDetail = null;
+            currentPrayerDetail = null;
+            currentDoaDetail = doa;
+            stopGlobalAudio();
+
+            document.getElementById('detailSurahTitle').innerText = doa.judul;
+            document.getElementById('detailSurahSub').innerText = `Doa Lengkap • Sumber: ${doa.sumber}`;
+
+            document.getElementById('fullAudioBtn').classList.add('hidden');
+            document.getElementById('copyDoaDetailBtn').classList.remove('hidden');
+            document.getElementById('bismillahContainer').classList.add('hidden');
+
+            const container = document.getElementById('ayatContainer');
+            container.innerHTML = `
+                <div class="bg-white dark:bg-slate-900 p-6 lg:p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-6 transition-all select-text">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <span class="px-3 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-bold text-xs uppercase tracking-wider border border-emerald-200/60 dark:border-emerald-800/60">
+                            <i class="fas fa-hands-praying mr-1.5"></i> Bacaan Doa
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <button onclick="copyDoaItem(${doa.id}, 'arab')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center gap-1.5 border border-emerald-200/60 dark:border-slate-700 transition-colors">
+                                <i class="far fa-copy"></i>
+                                <span>Salin Arab</span>
+                            </button>
+                            <button onclick="copyDoaItem(${doa.id}, 'arti')" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-amber-700 dark:text-amber-300 text-xs font-semibold flex items-center gap-1.5 border border-amber-200/60 dark:border-slate-700 transition-colors">
+                                <i class="far fa-copy"></i>
+                                <span>Salin Arti</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="quran-text text-right text-slate-900 dark:text-slate-100 font-bold py-2" style="font-size: ${Math.max(28, currentFontSize + 4)}px;">
+                        ${doa.arab}
+                    </p>
+
+                    <div class="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800/80">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mb-1">Transliterasi Latin</p>
+                            <p class="text-sm lg:text-base text-emerald-700 dark:text-emerald-400 font-medium italic leading-relaxed">
+                                ${doa.latin}
+                            </p>
+                        </div>
+
+                        <div class="pt-2">
+                            <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mb-1">Artinya</p>
+                            <p class="text-sm lg:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                                "${doa.terjemahan}"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            checkScreenLayout();
+            handleSearch();
+        }
+
+        function copyDoaItem(doaId, mode) {
+            const doa = doaData.find(d => d.id === doaId);
+            if (!doa) return;
+
+            if (mode === 'arab') {
+                copyText(doa.arab, 'Huruf Arab doa berhasil disalin!');
+            } else if (mode === 'arti') {
+                copyText(`${doa.judul}: "${doa.terjemahan}" (${doa.sumber})`, 'Arti doa berhasil disalin!');
+            } else {
+                copyText(`${doa.judul}\n\n${doa.arab}\n\n${doa.latin}\n\n"${doa.terjemahan}" (${doa.sumber})`, 'Doa lengkap berhasil disalin!');
+            }
+        }
+
+        function copyCurrentDoa() {
+            if (!currentDoaDetail) return;
+            copyDoaItem(currentDoaDetail.id, 'all');
+        }
+
+        /* Buka Detail Doa di Panel Kanan Khusus Tampilan Laptop/Desktop */
+        function openDoaDetailDesktop(doaId) {
+            const doa = doaData.find(d => d.id === doaId);
+            if (!doa) return;
+
+            currentSurahDetail = null;
+            currentPrayerDetail = null;
+            currentDoaDetail = doa;
+            stopGlobalAudio();
+
+            document.getElementById('detailSurahTitle').innerText = doa.judul;
+            document.getElementById('detailSurahSub').innerText = `Doa Lengkap • Sumber: ${doa.sumber}`;
+
+            document.getElementById('fullAudioBtn').classList.add('hidden');
+            document.getElementById('copyDoaDetailBtn').classList.remove('hidden');
+            document.getElementById('bismillahContainer').classList.add('hidden');
+
+            const container = document.getElementById('ayatContainer');
+            container.innerHTML = `
+                <div class="bg-white dark:bg-slate-900 p-6 lg:p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-6 transition-all">
+                    <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <span class="px-3 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-bold text-xs uppercase tracking-wider border border-emerald-200/60 dark:border-emerald-800/60">
+                            <i class="fas fa-hands-praying mr-1.5"></i> Bacaan Doa
+                        </span>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                            ${doa.sumber}
+                        </span>
+                    </div>
+
+                    <p class="quran-text text-right text-slate-900 dark:text-slate-100 font-bold py-2" style="font-size: ${Math.max(28, currentFontSize + 4)}px;">
+                        ${doa.arab}
+                    </p>
+
+                    <div class="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800/80">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mb-1">Transliterasi Latin</p>
+                            <p class="text-sm lg:text-base text-emerald-700 dark:text-emerald-400 font-medium italic leading-relaxed">
+                                ${doa.latin}
+                            </p>
+                        </div>
+
+                        <div class="pt-2">
+                            <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mb-1">Artinya</p>
+                            <p class="text-sm lg:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                                "${doa.terjemahan}"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            checkScreenLayout();
+            handleSearch();
+        }
+
+        function copyCurrentDoa() {
+            if (!currentDoaDetail) return;
+            copyText(`${currentDoaDetail.judul}\n\n${currentDoaDetail.arab}\n\n${currentDoaDetail.latin}\n\n"${currentDoaDetail.terjemahan}" (${currentDoaDetail.sumber})`);
         }
 
         /* Dark Mode Toggle Solusi Mobile */
@@ -968,7 +1355,13 @@
                 const response = await fetch(`${API_SURAH_DETAIL}${juzInfo.startSurah}`);
                 const result = await response.json();
                 if (result.code === 200 && result.data) {
+                    currentDoaDetail = null;
+                    currentPrayerDetail = null;
                     currentSurahDetail = result.data;
+                    document.getElementById('fullAudioBtn').classList.remove('hidden');
+                    document.getElementById('copyDoaDetailBtn').classList.add('hidden');
+                    document.getElementById('bismillahContainer').classList.remove('hidden');
+
                     document.getElementById('detailSurahTitle').innerText = `Juz ${juzNo}`;
                     document.getElementById('detailSurahSub').innerText = `${juzInfo.name}`;
                     
@@ -1020,7 +1413,13 @@
                 const result = await response.json();
 
                 if (result.code === 200 && result.data) {
+                    currentDoaDetail = null;
+                    currentPrayerDetail = null;
                     currentSurahDetail = result.data;
+                    document.getElementById('fullAudioBtn').classList.remove('hidden');
+                    document.getElementById('copyDoaDetailBtn').classList.add('hidden');
+                    document.getElementById('bismillahContainer').classList.remove('hidden');
+
                     document.getElementById('detailSurahTitle').innerText = `${currentSurahDetail.nomor}. ${currentSurahDetail.namaLatin}`;
                     document.getElementById('detailSurahSub').innerText = `${currentSurahDetail.tempatTurun} • ${currentSurahDetail.jumlahAyat} Ayat`;
 
@@ -1048,18 +1447,30 @@
                 const isBookmarked = isAyatBookmarked(currentSurahDetail.nomor, ayat.nomorAyat);
                 const row = document.createElement('div');
                 row.id = `ayat-${ayat.nomorAyat}`;
-                row.className = "bg-white dark:bg-slate-900 p-3.5 sm:p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-2.5 sm:space-y-3 hover:border-emerald-500/40 transition-colors";
+                row.className = "bg-white dark:bg-slate-900 p-3.5 sm:p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-2.5 sm:space-y-3 hover:border-emerald-500/40 transition-colors select-text";
 
                 row.innerHTML = `
-                    <div class="flex items-center justify-between pb-2 sm:pb-3 border-b border-slate-100 dark:border-slate-800">
-                        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-100 dark:bg-slate-800 text-emerald-800 dark:text-emerald-300 font-bold text-xs flex items-center justify-center border border-emerald-200/50 dark:border-slate-700">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 sm:pb-3 border-b border-slate-100 dark:border-slate-800">
+                        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-100 dark:bg-slate-800 text-emerald-800 dark:text-emerald-300 font-bold text-xs flex items-center justify-center border border-emerald-200/50 dark:border-slate-700 shrink-0">
                             ${ayat.nomorAyat}
                         </div>
-                        <div class="flex items-center space-x-3 text-slate-400 text-xs sm:text-sm">
-                            <button onclick="playSingleAyatAudio(${ayat.nomorAyat}, '${ayat.audio['05']}')" title="Putar Murottal Ayat" class="hover:text-emerald-600 transition-colors p-1">
+                        <div class="flex items-center flex-wrap gap-1.5 sm:gap-2 text-slate-500 dark:text-slate-400 text-xs">
+                            <button onclick="copyAyatPart(${ayat.nomorAyat}, 'arab')" title="Salin Huruf Arab untuk Word/Dokumen" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-emerald-700 dark:text-emerald-300 font-semibold text-[11px] flex items-center gap-1 border border-emerald-200/60 dark:border-slate-700 transition-colors">
+                                <i class="far fa-copy text-[10px]"></i>
+                                <span>Salin Arab</span>
+                            </button>
+                            <button onclick="copyAyatPart(${ayat.nomorAyat}, 'arti')" title="Salin Terjemahan/Arti" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-amber-700 dark:text-amber-300 font-semibold text-[11px] flex items-center gap-1 border border-amber-200/60 dark:border-slate-700 transition-colors">
+                                <i class="far fa-copy text-[10px]"></i>
+                                <span>Salin Arti</span>
+                            </button>
+                            <button onclick="copyAyatPart(${ayat.nomorAyat}, 'all')" title="Salin Arab & Arti" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-[11px] flex items-center gap-1 border border-slate-200/80 dark:border-slate-700 transition-colors">
+                                <i class="fas fa-clone text-[10px]"></i>
+                                <span class="hidden sm:inline">Semua</span>
+                            </button>
+                            <button onclick="playSingleAyatAudio(${ayat.nomorAyat}, '${ayat.audio['05']}')" title="Putar Murottal Ayat" class="hover:text-emerald-600 transition-colors p-1.5">
                                 <i class="fas fa-play"></i>
                             </button>
-                            <button onclick="toggleBookmark(${currentSurahDetail.nomor}, '${currentSurahDetail.namaLatin}', ${ayat.nomorAyat})" title="Simpan Ayat" class="${isBookmarked ? 'text-amber-500' : 'hover:text-amber-500'} transition-colors p-1">
+                            <button onclick="toggleBookmark(${currentSurahDetail.nomor}, '${currentSurahDetail.namaLatin}', ${ayat.nomorAyat})" title="Simpan Ayat" class="${isBookmarked ? 'text-amber-500' : 'hover:text-amber-500'} transition-colors p-1.5">
                                 <i class="${isBookmarked ? 'fas' : 'far'} fa-bookmark"></i>
                             </button>
                         </div>
@@ -1074,8 +1485,25 @@
             });
         }
 
+        function copyAyatPart(ayatNo, mode) {
+            if (!currentSurahDetail || !currentSurahDetail.ayat) return;
+            const ayat = currentSurahDetail.ayat.find(a => a.nomorAyat === ayatNo);
+            if (!ayat) return;
+
+            const ref = `(Q.S. ${currentSurahDetail.namaLatin} [${currentSurahDetail.nomor}]: ${ayat.nomorAyat})`;
+
+            if (mode === 'arab') {
+                copyText(ayat.teksArab, `Huruf Arab ayat ${ayatNo} disalin! Siap ditempel ke Word.`);
+            } else if (mode === 'arti') {
+                copyText(`"${ayat.teksIndonesia}" ${ref}`, `Arti ayat ${ayatNo} disalin!`);
+            } else {
+                copyText(`${ayat.teksArab}\n\n"${ayat.teksIndonesia}"\n${ref}`, `Arab & arti ayat ${ayatNo} disalin!`);
+            }
+        }
+
         function showSurahList() {
             if (window.innerWidth < 768) {
+                currentPrayerDetail = null;
                 document.getElementById('leftPanel').classList.remove('hidden');
                 document.getElementById('detailView').classList.add('hidden');
             }
@@ -1085,7 +1513,8 @@
         function adjustFontSize(delta) {
             currentFontSize = Math.max(18, Math.min(36, currentFontSize + delta));
             const elements = document.querySelectorAll('.quran-text');
-            elements.forEach(el => el.style.fontSize = `${currentFontSize}px`);
+            const targetSize = currentDoaDetail ? Math.max(22, currentFontSize + 4) : currentFontSize;
+            elements.forEach(el => el.style.fontSize = `${targetSize}px`);
         }
 
         /* Bookmarks */
@@ -1274,8 +1703,32 @@
         function closeAudioPlayer() { stopGlobalAudio(); }
         function onAudioEnded() { document.getElementById('globalPlayIcon').className = 'fas fa-play text-xs'; }
 
-        function copyText(txt) {
-            navigator.clipboard.writeText(txt).then(() => showToast('Doa berhasil disalin!'));
+        function copyText(txt, successMsg = 'Teks berhasil disalin!') {
+            const textArea = document.createElement('textarea');
+            textArea.value = txt;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            textArea.style.top = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast(successMsg);
+                } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(txt).then(() => showToast(successMsg));
+                }
+            } catch (err) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(txt).then(() => showToast(successMsg));
+                } else {
+                    showToast('Gagal menyalin teks.');
+                }
+            } finally {
+                document.body.removeChild(textArea);
+            }
         }
 
         function showToast(message) {
