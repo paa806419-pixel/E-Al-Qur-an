@@ -99,17 +99,18 @@
                     <span class="truncate">Al-Qur'an Digital</span>
                     <span class="hidden md:inline-block px-2 py-0.5 text-[10px] font-semibold bg-amber-400/20 text-amber-300 rounded-md border border-amber-400/30 shrink-0">Mobile & Desktop</span>
                 </h1>
-                <p class="text-[10px] sm:text-[11px] text-emerald-100 dark:text-slate-400 truncate">30 Juz • 114 Surah • Doa • Shalat Sumbar</p>
+                <p class="text-[10px] sm:text-[11px] text-emerald-100 dark:text-slate-400 truncate">30 Juz • 114 Surah • Asmaul Husna • Doa • Shalat</p>
             </div>
         </div>
 
         <!-- Desktop Navigation Pills Bar -->
         <div class="hidden md:flex items-center bg-emerald-900/60 dark:bg-slate-800/80 backdrop-blur-md p-1 rounded-xl border border-emerald-700/50 dark:border-slate-700">
-            <button id="deskBtnSurah" onclick="navToTab('surah')" class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-amber-400 text-slate-900 transition-all shadow-sm">Surah</button>
-            <button id="deskBtnJuz" onclick="navToTab('juz')" class="px-4 py-1.5 text-xs font-semibold rounded-lg text-emerald-100 dark:text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-all">30 Juz</button>
-            <button id="deskBtnDoa" onclick="navToTab('doa')" class="px-4 py-1.5 text-xs font-semibold rounded-lg text-emerald-100 dark:text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-all">Doa Lengkap</button>
-            <button id="deskBtnShalat" onclick="navToTab('shalat')" class="px-4 py-1.5 text-xs font-semibold rounded-lg text-emerald-100 dark:text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-all">Waktu Shalat</button>
-            <button id="deskBtnBookmark" onclick="navToTab('bookmark')" class="px-4 py-1.5 text-xs font-semibold rounded-lg text-emerald-100 dark:text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-all">Disimpan</button>
+            <button id="deskBtnSurah" onclick="navToTab('surah')" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-amber-400 text-slate-900 transition-all shadow-sm">Surah</button>
+            <button id="deskBtnJuz" onclick="navToTab('juz')" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg text-emerald-100 dark:text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-all">30 Juz</button>
+            <button id="deskBtnAsmaul" onclick="navToTab('asmaul')" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg text-emerald-100 dark:text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-all">Asmaul Husna</button>
+            <button id="deskBtnDoa" onclick="navToTab('doa')" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg text-emerald-100 dark:text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-all">Doa Lengkap</button>
+            <button id="deskBtnShalat" onclick="navToTab('shalat')" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg text-emerald-100 dark:text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-all">Waktu Shalat</button>
+            <button id="deskBtnBookmark" onclick="navToTab('bookmark')" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg text-emerald-100 dark:text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-all">Disimpan</button>
         </div>
 
         <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
@@ -132,7 +133,7 @@
             <div id="controlsBar" class="p-2.5 sm:p-3 sticky top-0 z-20 bg-slate-50/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
                 <div class="relative w-full">
                     <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                    <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Cari Surah, Juz, atau Doa..." class="w-full pl-9 pr-4 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800 dark:text-slate-100 shadow-sm transition-all">
+                    <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Cari Surah, Asmaul Husna, atau Doa..." class="w-full pl-9 pr-4 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-800 dark:text-slate-100 shadow-sm transition-all">
                 </div>
             </div>
 
@@ -170,6 +171,20 @@
                 <!-- Tab 2: Juz List -->
                 <div id="juzList" class="hidden grid grid-cols-2 gap-2">
                     <!-- Juz cards dynamic render -->
+                </div>
+
+                <!-- Tab Asmaul Husna -->
+                <div id="asmaulView" class="hidden space-y-2.5">
+                    <div class="bg-gradient-to-r from-emerald-800 to-teal-700 text-white p-3 rounded-xl shadow-sm flex items-center justify-between">
+                        <div>
+                            <h3 class="font-bold text-xs">99 Asmaul Husna</h3>
+                            <p class="text-[10px] text-emerald-100">Nama-nama Allah yang Maha Indah & Agung</p>
+                        </div>
+                        <span class="px-2 py-0.5 bg-amber-400/20 text-amber-300 border border-amber-300/30 rounded-md text-[10px] font-bold">99 Nama</span>
+                    </div>
+                    <div id="asmaulGrid" class="space-y-2">
+                        <!-- 99 Asmaul Husna dynamic render -->
+                    </div>
                 </div>
 
                 <!-- Tab 3: Doa List -->
@@ -354,35 +369,41 @@
     </div>
 
     <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 pb-safe z-50 shadow-lg">
-        <div class="grid grid-cols-5 h-13 sm:h-14">
+        <div class="grid grid-cols-6 h-13 sm:h-14">
             <button id="navBtnSurah" onclick="navToTab('surah')" class="flex flex-col items-center justify-center text-emerald-600 dark:text-emerald-400 font-semibold transition-colors relative pt-1">
-                <i class="fas fa-quran text-base sm:text-lg mb-0.5"></i>
-                <span class="text-[9px] sm:text-[10px]">Surah</span>
-                <span id="navIndicatorSurah" class="absolute top-0 w-8 h-1 bg-emerald-600 dark:bg-emerald-400 rounded-b-full"></span>
+                <i class="fas fa-quran text-sm sm:text-base mb-0.5"></i>
+                <span class="text-[8px] sm:text-[10px]">Surah</span>
+                <span id="navIndicatorSurah" class="absolute top-0 w-7 h-1 bg-emerald-600 dark:bg-emerald-400 rounded-b-full"></span>
             </button>
 
             <button id="navBtnJuz" onclick="navToTab('juz')" class="flex flex-col items-center justify-center text-slate-400 transition-colors relative pt-1">
-                <i class="fas fa-layer-group text-base sm:text-lg mb-0.5"></i>
-                <span class="text-[9px] sm:text-[10px]">30 Juz</span>
-                <span id="navIndicatorJuz" class="hidden absolute top-0 w-8 h-1 bg-emerald-600 dark:bg-emerald-400 rounded-b-full"></span>
+                <i class="fas fa-layer-group text-sm sm:text-base mb-0.5"></i>
+                <span class="text-[8px] sm:text-[10px]">30 Juz</span>
+                <span id="navIndicatorJuz" class="hidden absolute top-0 w-7 h-1 bg-emerald-600 dark:bg-emerald-400 rounded-b-full"></span>
+            </button>
+
+            <button id="navBtnAsmaul" onclick="navToTab('asmaul')" class="flex flex-col items-center justify-center text-slate-400 transition-colors relative pt-1">
+                <i class="fas fa-star-and-crescent text-sm sm:text-base mb-0.5"></i>
+                <span class="text-[8px] sm:text-[10px]">Asmaul</span>
+                <span id="navIndicatorAsmaul" class="hidden absolute top-0 w-7 h-1 bg-emerald-600 dark:bg-emerald-400 rounded-b-full"></span>
             </button>
 
             <button id="navBtnDoa" onclick="navToTab('doa')" class="flex flex-col items-center justify-center text-slate-400 transition-colors relative pt-1">
-                <i class="fas fa-hands-praying text-base sm:text-lg mb-0.5"></i>
-                <span class="text-[9px] sm:text-[10px]">Doa</span>
-                <span id="navIndicatorDoa" class="hidden absolute top-0 w-8 h-1 bg-emerald-600 dark:bg-emerald-400 rounded-b-full"></span>
+                <i class="fas fa-hands-praying text-sm sm:text-base mb-0.5"></i>
+                <span class="text-[8px] sm:text-[10px]">Doa</span>
+                <span id="navIndicatorDoa" class="hidden absolute top-0 w-7 h-1 bg-emerald-600 dark:bg-emerald-400 rounded-b-full"></span>
             </button>
 
             <button id="navBtnShalat" onclick="navToTab('shalat')" class="flex flex-col items-center justify-center text-slate-400 transition-colors relative pt-1">
-                <i class="fas fa-clock text-base sm:text-lg mb-0.5"></i>
-                <span class="text-[9px] sm:text-[10px]">Shalat</span>
-                <span id="navIndicatorShalat" class="hidden absolute top-0 w-8 h-1 bg-emerald-600 dark:bg-emerald-400 rounded-b-full"></span>
+                <i class="fas fa-clock text-sm sm:text-base mb-0.5"></i>
+                <span class="text-[8px] sm:text-[10px]">Shalat</span>
+                <span id="navIndicatorShalat" class="hidden absolute top-0 w-7 h-1 bg-emerald-600 dark:bg-emerald-400 rounded-b-full"></span>
             </button>
 
             <button id="navBtnBookmark" onclick="navToTab('bookmark')" class="flex flex-col items-center justify-center text-slate-400 transition-colors relative pt-1">
-                <i class="fas fa-bookmark text-base sm:text-lg mb-0.5"></i>
-                <span class="text-[9px] sm:text-[10px]">Disimpan</span>
-                <span id="navIndicatorBookmark" class="hidden absolute top-0 w-8 h-1 bg-emerald-600 dark:bg-emerald-400 rounded-b-full"></span>
+                <i class="fas fa-bookmark text-sm sm:text-base mb-0.5"></i>
+                <span class="text-[8px] sm:text-[10px]">Simpan</span>
+                <span id="navIndicatorBookmark" class="hidden absolute top-0 w-7 h-1 bg-emerald-600 dark:bg-emerald-400 rounded-b-full"></span>
             </button>
         </div>
     </nav>
@@ -402,6 +423,7 @@
         let activeDoaCategory = 'semua';
         let currentDoaDetail = null;
         let currentPrayerDetail = null;
+        let currentAsmaulDetail = null;
 
         /* Waktu Shalat & Audio Azan State */
         let selectedSumbarKota = '0308'; // Default Kota Padang
@@ -458,6 +480,109 @@
             { juz: 28, startSurah: 58, startAyat: 1, endSurah: 66, endAyat: 12, name: "Al-Mujadilah 1 - At-Tahrim 12" },
             { juz: 29, startSurah: 67, startAyat: 1, endSurah: 77, endAyat: 50, name: "Al-Mulk 1 - Al-Mursalat 50" },
             { juz: 30, startSurah: 78, startAyat: 1, endSurah: 114, endAyat: 6, name: "An-Naba' 1 - An-Nas 6" }
+        ];
+
+        /* 99 Asmaul Husna Data */
+        const asmaulHusnaData = [
+            { no: 1, arab: "الرَّحْمَنُ", latin: "Ar-Rahman", arti: "Yang Maha Pengasih" },
+            { no: 2, arab: "الرَّحِيمُ", latin: "Ar-Rahim", arti: "Yang Maha Penyayang" },
+            { no: 3, arab: "الْمَلِكُ", latin: "Al-Malik", arti: "Yang Maha Merajai / Menguasai" },
+            { no: 4, arab: "الْقُدُّوسُ", latin: "Al-Quddus", arti: "Yang Maha Suci" },
+            { no: 5, arab: "السَّلَامُ", latin: "As-Salam", arti: "Yang Maha Memberi Kesejahteraan" },
+            { no: 6, arab: "الْمُؤْمِنُ", latin: "Al-Mu'min", arti: "Yang Maha Memberi Keamanan" },
+            { no: 7, arab: "الْمُهَيْمِنُ", latin: "Al-Muhaymin", arti: "Yang Maha Pemelihara" },
+            { no: 8, arab: "الْعَزِيزُ", latin: "Al-'Aziz", arti: "Yang Maha Perkasa" },
+            { no: 9, arab: "الْجَبَّارُ", latin: "Al-Jabbar", arti: "Yang Memiliki Mutlak Kegagahan" },
+            { no: 10, arab: "الْمُتَكَبِّرُ", latin: "Al-Mutakabbir", arti: "Yang Maha Megah" },
+            { no: 11, arab: "الْخَالِقُ", latin: "Al-Khaliq", arti: "Yang Maha Pencipta" },
+            { no: 12, arab: "الْبَارِئُ", latin: "Al-Bari'", arti: "Yang Maha Melepaskan / Membuat" },
+            { no: 13, arab: "الْمُصَوِّرُ", latin: "Al-Mushawwir", arti: "Yang Maha Membentuk Rupa" },
+            { no: 14, arab: "الْغَفَّارُ", latin: "Al-Ghaffar", arti: "Yang Maha Pengampun" },
+            { no: 15, arab: "الْقَهَّارُ", latin: "Al-Qahhar", arti: "Yang Maha Menundukkan" },
+            { no: 16, arab: "الْوَهَّابُ", latin: "Al-Wahhab", arti: "Yang Maha Pemberi Karunia" },
+            { no: 17, arab: "الرَّزَّاقُ", latin: "Ar-Razzaq", arti: "Yang Maha Pemberi Rezeki" },
+            { no: 18, arab: "الْفَتَّاحُ", latin: "Al-Fattah", arti: "Yang Maha Pembuka Rahmat" },
+            { no: 19, arab: "الْعَلِيمُ", latin: "Al-'Alim", arti: "Yang Maha Mengetahui" },
+            { no: 20, arab: "الْقَابِضُ", latin: "Al-Qabidh", arti: "Yang Maha Menyempitkan" },
+            { no: 21, arab: "الْبَاسِطُ", latin: "Al-Basith", arti: "Yang Maha Melapangkan" },
+            { no: 22, arab: "الْخَافِضُ", latin: "Al-Khafidh", arti: "Yang Maha Merendahkan" },
+            { no: 23, arab: "الرَّافِعُ", latin: "Ar-Rafi'", arti: "Yang Maha Meninggikan" },
+            { no: 24, arab: "الْمُعِزُّ", latin: "Al-Mu'izz", arti: "Yang Maha Memuliakan" },
+            { no: 25, arab: "الْمُذِلُّ", latin: "Al-Mudzill", arti: "Yang Maha Menghinakan" },
+            { no: 26, arab: "السَّمِيعُ", latin: "As-Sami'", arti: "Yang Maha Mendengar" },
+            { no: 27, arab: "الْبَصِيرُ", latin: "Al-Bashir", arti: "Yang Maha Melihat" },
+            { no: 28, arab: "الْحَكَمُ", latin: "Al-Hakam", arti: "Yang Maha Menetapkan" },
+            { no: 29, arab: "الْعَدْلُ", latin: "Al-'Adl", arti: "Yang Maha Adil" },
+            { no: 30, arab: "اللَّطِيفُ", latin: "Al-Lathif", arti: "Yang Maha Lembut" },
+            { no: 31, arab: "الْخَبِيرُ", latin: "Al-Khabir", arti: "Yang Maha Mengenal" },
+            { no: 32, arab: "الْحَلِيمُ", latin: "Al-Halim", arti: "Yang Maha Penyantun" },
+            { no: 33, arab: "الْعَظِيمُ", latin: "Al-'Azhim", arti: "Yang Maha Agung" },
+            { no: 34, arab: "الْغَفُورُ", latin: "Al-Ghafur", arti: "Yang Maha Pengampun" },
+            { no: 35, arab: "الشَّكُورُ", latin: "Asy-Syakur", arti: "Yang Maha Pembalas Budi" },
+            { no: 36, arab: "الْعَلِيُّ", latin: "Al-'Aliyy", arti: "Yang Maha Tinggi" },
+            { no: 37, arab: "الْكَبِيرُ", latin: "Al-Kabir", arti: "Yang Maha Besar" },
+            { no: 38, arab: "الْحَفِيظُ", latin: "Al-Hafizh", arti: "Yang Maha Memelihara" },
+            { no: 39, arab: "الْمُقِيتُ", latin: "Al-Muqit", arti: "Yang Maha Pemberi Kecukupan" },
+            { no: 40, arab: "الْحَسِيبُ", latin: "Al-Hasib", arti: "Yang Maha Membuat Perhitungan" },
+            { no: 41, arab: "الْجَلِيلُ", latin: "Al-Jalil", arti: "Yang Maha Luhur" },
+            { no: 42, arab: "الْكَرِيمُ", latin: "Al-Karim", arti: "Yang Maha Pemurah" },
+            { no: 43, arab: "الرَّقِيبُ", latin: "Ar-Raqib", arti: "Yang Maha Mengawasi" },
+            { no: 44, arab: "الْمُجِيبُ", latin: "Al-Mujib", arti: "Yang Maha Mengabulkan" },
+            { no: 45, arab: "الْوَاسِعُ", latin: "Al-Wasi'", arti: "Yang Maha Luas" },
+            { no: 46, arab: "الْحَكِيمُ", latin: "Al-Hakim", arti: "Yang Maha Bijaksana" },
+            { no: 47, arab: "الْوَدُودُ", latin: "Al-Wadud", arti: "Yang Maha Mengasihi" },
+            { no: 48, arab: "الْمَجِيدُ", latin: "Al-Majid", arti: "Yang Maha Mulia" },
+            { no: 49, arab: "الْبَاعِثُ", latin: "Al-Ba'its", arti: "Yang Maha Membangkitkan" },
+            { no: 50, arab: "الشَّهِيدُ", latin: "Asy-Syahid", arti: "Yang Maha Menyaksikan" },
+            { no: 51, arab: "الْحَقُّ", latin: "Al-Haqq", arti: "Yang Maha Benar" },
+            { no: 52, arab: "الْوَكِيلُ", latin: "Al-Wakil", arti: "Yang Maha Memelihara" },
+            { no: 53, arab: "الْقَوِيُّ", latin: "Al-Qawiyy", arti: "Yang Maha Kuat" },
+            { no: 54, arab: "الْمَتِينُ", latin: "Al-Matin", arti: "Yang Maha Kokoh" },
+            { no: 55, arab: "الْوَلِيُّ", latin: "Al-Waliyy", arti: "Yang Maha Melindungi" },
+            { no: 56, arab: "الْحَمِيدُ", latin: "Al-Hamid", arti: "Yang Maha Terpuji" },
+            { no: 57, arab: "الْمُحْصِي", latin: "Al-Muhshi", arti: "Yang Maha Mengalkulasi" },
+            { no: 58, arab: "الْمُبْدِئُ", latin: "Al-Mubdi'", arti: "Yang Maha Memulai" },
+            { no: 59, arab: "الْمُعِيدُ", latin: "Al-Mu'id", arti: "Yang Maha Mengembalikan Kehidupan" },
+            { no: 60, arab: "الْمُحْيِي", latin: "Al-Muhyi", arti: "Yang Maha Menghidupkan" },
+            { no: 61, arab: "الْمُمِيتُ", latin: "Al-Mumit", arti: "Yang Maha Mematikan" },
+            { no: 62, arab: "الْحَيُّ", latin: "Al-Hayy", arti: "Yang Maha Hidup" },
+            { no: 63, arab: "الْقَيُّومُ", latin: "Al-Qayyum", arti: "Yang Maha Mandiri" },
+            { no: 64, arab: "الْوَاجِدُ", latin: "Al-Wajid", arti: "Yang Maha Penemu" },
+            { no: 65, arab: "الْمَاجِدُ", latin: "Al-Majid", arti: "Yang Maha Mulia" },
+            { no: 66, arab: "الْوَاحِدُ", latin: "Al-Wahid", arti: "Yang Maha Tunggal" },
+            { no: 67, arab: "الْأَحَدُ", latin: "Al-Ahad", arti: "Yang Maha Esa" },
+            { no: 68, arab: "الصَّمَدُ", latin: "Ash-Shamad", arti: "Yang Maha Dibutuhkan / Tempat Meminta" },
+            { no: 69, arab: "الْقَادِرُ", latin: "Al-Qadir", arti: "Yang Maha Menentukan / Menyeimbangkan" },
+            { no: 70, arab: "الْمُقْتَدِرُ", latin: "Al-Muqtadir", arti: "Yang Maha Berkuasa" },
+            { no: 71, arab: "الْمُقَدِّمُ", latin: "Al-Muqaddim", arti: "Yang Maha Mendahulukan" },
+            { no: 72, arab: "الْمُؤَخِّرُ", latin: "Al-Mu'akhkhir", arti: "Yang Maha Mengakhirkan" },
+            { no: 73, arab: "الْأَوَّلُ", latin: "Al-Awwal", arti: "Yang Maha Awal" },
+            { no: 74, arab: "الْآخِرُ", latin: "Al-Akhir", arti: "Yang Maha Akhir" },
+            { no: 75, arab: "الظَّاهِرُ", latin: "Azh-Zhahir", arti: "Yang Maha Nyata" },
+            { no: 76, arab: "الْبَاطِنُ", latin: "Al-Bathin", arti: "Yang Maha Ghaib" },
+            { no: 77, arab: "الْوَالِي", latin: "Al-Wali", arti: "Yang Maha Memerintah" },
+            { no: 78, arab: "الْمُتَعَالِي", latin: "Al-Muta'ali", arti: "Yang Maha Tinggi" },
+            { no: 79, arab: "الْبَرُّ", latin: "Al-Barr", arti: "Yang Maha Penderma / Sumber Kebajikan" },
+            { no: 80, arab: "التَّوَّابُ", latin: "At-Tawwab", arti: "Yang Maha Penerima Tobat" },
+            { no: 81, arab: "الْمُنْتَقِمُ", latin: "Al-Muntaqim", arti: "Yang Maha Pemberi Balasan" },
+            { no: 82, arab: "الْعَفُوُّ", latin: "Al-'Afuww", arti: "Yang Maha Pemaaf" },
+            { no: 83, arab: "الرَّؤُوفُ", latin: "Ar-Ra'uf", arti: "Yang Maha Pengasuh / Belas Kasih" },
+            { no: 84, arab: "مَالِكُ الْمُلْكِ", latin: "Malikul-Mulk", arti: "Yang Maha Penguasa Kerajaan Semesta" },
+            { no: 85, arab: "ذُو الْجَلَالِ وَالْإِكْرَامِ", latin: "Dzul-Jalali wal-Ikram", arti: "Yang Maha Pemilik Kebesaran dan Kemuliaan" },
+            { no: 86, arab: "الْمُقْسِطُ", latin: "Al-Muqsith", arti: "Yang Maha Pemberi Keadilan" },
+            { no: 87, arab: "الْجَامِعُ", latin: "Al-Jami'", arti: "Yang Maha Mengumpulkan" },
+            { no: 88, arab: "الْغَنِيُّ", latin: "Al-Ghaniyy", arti: "Yang Maha Kaya" },
+            { no: 89, arab: "الْمُغْنِي", latin: "Al-Mughni", arti: "Yang Maha Pemberi Kekayaan" },
+            { no: 90, arab: "الْمَانِعُ", latin: "Al-Mani'", arti: "Yang Maha Mencegah" },
+            { no: 91, arab: "الضَّارُّ", latin: "Adh-Dharr", arti: "Yang Maha Penimpa Kemudharatan" },
+            { no: 92, arab: "النَّافِعُ", latin: "An-Nafi'", arti: "Yang Maha Memberi Manfaat" },
+            { no: 93, arab: "النُّورُ", latin: "An-Nur", arti: "Yang Maha Bercahaya" },
+            { no: 94, arab: "الْهَادِي", latin: "Al-Hadi", arti: "Yang Maha Pemberi Petunjuk" },
+            { no: 95, arab: "الْبَدِيعُ", latin: "Al-Badi'", arti: "Yang Maha Pencipta Yang Tiada Bandingannya" },
+            { no: 96, arab: "الْبَاقِي", latin: "Al-Baqi", arti: "Yang Maha Kekal" },
+            { no: 97, arab: "الْوَارِثُ", latin: "Al-Warits", arti: "Yang Maha Pewaris" },
+            { no: 98, arab: "الرَّشِيدُ", latin: "Ar-Rasyid", arti: "Yang Maha Pandai / Tepat Tindakan-Nya" },
+            { no: 99, arab: "الصَّبُورُ", latin: "Ash-Shabur", arti: "Yang Maha Sabar" }
         ];
 
         /* Doa Data */
@@ -680,6 +805,7 @@
             loadLocalStorageData();
             fetchSurahList();
             renderJuzList();
+            renderAsmaulGrid(asmaulHusnaData);
             renderDoaCategories();
             renderDoaGrid(doaData);
             loadSumbarPrayerTimes(selectedSumbarKota);
@@ -692,7 +818,7 @@
             const isDesktop = window.innerWidth >= 768;
             const placeholder = document.getElementById('emptyDetailPlaceholder');
             const contentWrapper = document.getElementById('detailContentWrapper');
-            const hasActiveDetail = currentSurahDetail || currentDoaDetail || currentPrayerDetail;
+            const hasActiveDetail = currentSurahDetail || currentDoaDetail || currentPrayerDetail || currentAsmaulDetail;
 
             if (isDesktop) {
                 document.getElementById('leftPanel').classList.remove('hidden');
@@ -720,7 +846,7 @@
             currentTab = tab;
             showSurahList();
 
-            const tabs = ['surah', 'juz', 'doa', 'shalat', 'bookmark'];
+            const tabs = ['surah', 'juz', 'asmaul', 'doa', 'shalat', 'bookmark'];
             tabs.forEach(t => {
                 const btn = document.getElementById(`navBtn${capitalize(t)}`);
                 const indicator = document.getElementById(`navIndicator${capitalize(t)}`);
@@ -729,16 +855,17 @@
                 if (t === tab) {
                     if (btn) btn.className = "flex flex-col items-center justify-center text-emerald-600 dark:text-emerald-400 font-semibold transition-colors relative pt-1";
                     if (indicator) indicator.classList.remove('hidden');
-                    if (deskBtn) deskBtn.className = "px-4 py-1.5 text-xs font-semibold rounded-lg bg-amber-400 text-slate-900 transition-all shadow-sm";
+                    if (deskBtn) deskBtn.className = "px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-amber-400 text-slate-900 transition-all shadow-sm";
                 } else {
                     if (btn) btn.className = "flex flex-col items-center justify-center text-slate-400 transition-colors relative pt-1";
                     if (indicator) indicator.classList.add('hidden');
-                    if (deskBtn) deskBtn.className = "px-4 py-1.5 text-xs font-semibold rounded-lg text-emerald-100 dark:text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-all";
+                    if (deskBtn) deskBtn.className = "px-3.5 py-1.5 text-xs font-semibold rounded-lg text-emerald-100 dark:text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-all";
                 }
             });
 
             document.getElementById('surahGrid').classList.add('hidden');
             document.getElementById('juzList').classList.add('hidden');
+            document.getElementById('asmaulView').classList.add('hidden');
             document.getElementById('doaView').classList.add('hidden');
             document.getElementById('shalatTabContent').classList.add('hidden');
             document.getElementById('bookmarkTabContent').classList.add('hidden');
@@ -747,6 +874,8 @@
                 document.getElementById('surahGrid').classList.remove('hidden');
             } else if (tab === 'juz') {
                 document.getElementById('juzList').classList.remove('hidden');
+            } else if (tab === 'asmaul') {
+                document.getElementById('asmaulView').classList.remove('hidden');
             } else if (tab === 'doa') {
                 document.getElementById('doaView').classList.remove('hidden');
             } else if (tab === 'shalat') {
@@ -754,6 +883,117 @@
             } else if (tab === 'bookmark') {
                 document.getElementById('bookmarkTabContent').classList.remove('hidden');
                 renderBookmarkTabList();
+            }
+        }
+
+        /* Render & Detail Asmaul Husna */
+        function renderAsmaulGrid(data) {
+            const container = document.getElementById('asmaulGrid');
+            container.innerHTML = '';
+
+            if (data.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Asmaul Husna tidak ditemukan.</p>`;
+                return;
+            }
+
+            data.forEach(item => {
+                const isSelected = currentAsmaulDetail && currentAsmaulDetail.no === item.no;
+                const card = document.createElement('div');
+                card.className = `bg-white dark:bg-slate-800/90 border ${isSelected ? 'border-emerald-500 ring-2 ring-emerald-500/30' : 'border-slate-200 dark:border-slate-700/70'} p-2.5 sm:p-3 rounded-xl shadow-sm hover:border-emerald-500 hover:shadow-md cursor-pointer flex items-center justify-between active:scale-[0.99] transition-all`;
+                card.onclick = () => openAsmaulDetail(item.no);
+
+                card.innerHTML = `
+                    <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
+                        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-100 dark:bg-slate-700 text-emerald-800 dark:text-emerald-300 font-bold flex items-center justify-center text-xs shrink-0">
+                            ${item.no}
+                        </div>
+                        <div class="truncate">
+                            <h3 class="font-bold text-xs text-slate-800 dark:text-slate-100 truncate">${item.latin}</h3>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${item.arti}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0 ml-2">
+                        <p class="font-quran text-base sm:text-lg text-emerald-800 dark:text-emerald-300 font-bold">${item.arab}</p>
+                        <button onclick="event.stopPropagation(); copyText('${item.arab}', 'Asmaul Husna (${item.latin}) disalin!')" title="Salin Arab" class="text-slate-400 hover:text-emerald-600 p-1 text-xs">
+                            <i class="far fa-copy"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openAsmaulDetail(no) {
+            const item = asmaulHusnaData.find(a => a.no === no);
+            if (!item) return;
+
+            currentSurahDetail = null;
+            currentDoaDetail = null;
+            currentPrayerDetail = null;
+            currentAsmaulDetail = item;
+            stopGlobalAudio();
+
+            document.getElementById('detailSurahTitle').innerText = `${item.no}. ${item.latin}`;
+            document.getElementById('detailSurahSub').innerText = `Asmaul Husna • ${item.arti}`;
+
+            document.getElementById('fullAudioBtn').classList.add('hidden');
+            document.getElementById('copyDoaDetailBtn').classList.add('hidden');
+            document.getElementById('bismillahContainer').classList.add('hidden');
+
+            const prevNo = item.no > 1 ? item.no - 1 : 99;
+            const nextNo = item.no < 99 ? item.no + 1 : 1;
+
+            const container = document.getElementById('ayatContainer');
+            container.innerHTML = `
+                <div class="bg-white dark:bg-slate-900 p-6 lg:p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-6 transition-all select-text">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <span class="px-3 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-bold text-xs uppercase tracking-wider border border-emerald-200/60 dark:border-emerald-800/60">
+                            <i class="fas fa-star-and-crescent mr-1.5"></i> Asmaul Husna Ke-${item.no}
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <button onclick="copyText('${item.arab}', 'Huruf Arab ${item.latin} disalin!')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center gap-1.5 border border-emerald-200/60 dark:border-slate-700 transition-colors">
+                                <i class="far fa-copy"></i>
+                                <span>Salin Arab</span>
+                            </button>
+                            <button onclick="copyText('${item.latin} - ${item.arti}', 'Arti ${item.latin} disalin!')" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-amber-700 dark:text-amber-300 text-xs font-semibold flex items-center gap-1.5 border border-amber-200/60 dark:border-slate-700 transition-colors">
+                                <i class="far fa-copy"></i>
+                                <span>Salin Arti</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-center py-6 bg-gradient-to-br from-emerald-500/10 via-emerald-500/5 to-teal-500/10 dark:from-emerald-950/40 dark:to-teal-950/40 rounded-2xl border border-emerald-500/20 px-4 space-y-3">
+                        <p class="quran-text text-center text-slate-900 dark:text-slate-100 font-bold" style="font-size: ${Math.max(40, currentFontSize + 18)}px;">
+                            ${item.arab}
+                        </p>
+                        <h3 class="text-xl sm:text-2xl font-bold text-emerald-800 dark:text-emerald-300">${item.latin}</h3>
+                        <p class="text-sm sm:text-base font-medium text-slate-600 dark:text-slate-300">"${item.arti}"</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-900/40 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <p class="font-semibold text-amber-800 dark:text-amber-300 mb-1"><i class="fas fa-book-open mr-1.5"></i> Keutamaan Menghafal & Mengamalkan Asmaul Husna</p>
+                        <p>"Sesungguhnya Allah memiliki sembilan puluh sembilan nama, seratus kurang satu. Barangsiapa yang menghafalnya (menjaga dan mengamalkan maknanya), maka ia akan masuk surga." (H.R. Bukhari & Muslim)</p>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2">
+                        <button onclick="openAsmaulDetail(${prevNo})" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-2 transition-colors">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>Sebelumnya (${prevNo})</span>
+                        </button>
+                        <button onclick="openAsmaulDetail(${nextNo})" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-2 transition-colors shadow-sm">
+                            <span>Selanjutnya (${nextNo})</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            handleSearch();
+            checkScreenLayout();
+
+            if (window.innerWidth < 768) {
+                document.getElementById('leftPanel').classList.add('hidden');
+                document.getElementById('detailView').classList.remove('hidden');
             }
         }
 
@@ -840,6 +1080,7 @@
 
             currentSurahDetail = null;
             currentDoaDetail = null;
+            currentAsmaulDetail = null;
             currentPrayerDetail = { key, timeStr, ...info };
             stopGlobalAudio();
 
@@ -1140,6 +1381,7 @@
 
             currentSurahDetail = null;
             currentPrayerDetail = null;
+            currentAsmaulDetail = null;
             currentDoaDetail = doa;
             stopGlobalAudio();
 
@@ -1357,6 +1599,7 @@
                 if (result.code === 200 && result.data) {
                     currentDoaDetail = null;
                     currentPrayerDetail = null;
+                    currentAsmaulDetail = null;
                     currentSurahDetail = result.data;
                     document.getElementById('fullAudioBtn').classList.remove('hidden');
                     document.getElementById('copyDoaDetailBtn').classList.add('hidden');
@@ -1395,6 +1638,14 @@
                     s.nomor.toString() === query
                 );
                 renderSurahGrid(filtered);
+            } else if (currentTab === 'asmaul') {
+                const filtered = asmaulHusnaData.filter(a =>
+                    a.latin.toLowerCase().includes(query) ||
+                    a.arti.toLowerCase().includes(query) ||
+                    a.arab.includes(query) ||
+                    a.no.toString() === query
+                );
+                renderAsmaulGrid(filtered);
             } else if (currentTab === 'doa') {
                 const filtered = doaData.filter(d =>
                     d.judul.toLowerCase().includes(query) ||
@@ -1415,6 +1666,7 @@
                 if (result.code === 200 && result.data) {
                     currentDoaDetail = null;
                     currentPrayerDetail = null;
+                    currentAsmaulDetail = null;
                     currentSurahDetail = result.data;
                     document.getElementById('fullAudioBtn').classList.remove('hidden');
                     document.getElementById('copyDoaDetailBtn').classList.add('hidden');
@@ -1504,6 +1756,7 @@
         function showSurahList() {
             if (window.innerWidth < 768) {
                 currentPrayerDetail = null;
+                currentAsmaulDetail = null;
                 document.getElementById('leftPanel').classList.remove('hidden');
                 document.getElementById('detailView').classList.add('hidden');
             }
@@ -1513,7 +1766,9 @@
         function adjustFontSize(delta) {
             currentFontSize = Math.max(18, Math.min(36, currentFontSize + delta));
             const elements = document.querySelectorAll('.quran-text');
-            const targetSize = currentDoaDetail ? Math.max(22, currentFontSize + 4) : currentFontSize;
+            let targetSize = currentFontSize;
+            if (currentDoaDetail) targetSize = Math.max(22, currentFontSize + 4);
+            if (currentAsmaulDetail) targetSize = Math.max(32, currentFontSize + 18);
             elements.forEach(el => el.style.fontSize = `${targetSize}px`);
         }
 
@@ -1612,6 +1867,7 @@
 
         /* Audio Player */
         const globalAudio = document.getElementById('globalAudio');
+        let currentPlayRequestId = 0;
 
         async function playAudioSafely(primaryUrl, fallbackUrl = null) {
             if (!primaryUrl) {
@@ -1619,27 +1875,34 @@
                 return;
             }
 
+            const requestId = ++currentPlayRequestId;
+
             try {
                 globalAudio.pause();
                 globalAudio.src = primaryUrl;
-                globalAudio.load();
                 await globalAudio.play();
-                document.getElementById('globalPlayIcon').className = 'fas fa-pause text-xs';
+                if (requestId === currentPlayRequestId) {
+                    document.getElementById('globalPlayIcon').className = 'fas fa-pause text-xs';
+                }
             } catch (err) {
-                console.warn('Primary audio source failed, attempting fallback...', err);
+                if (requestId !== currentPlayRequestId || err.name === 'AbortError') return;
+
                 if (fallbackUrl) {
                     try {
                         globalAudio.src = fallbackUrl;
-                        globalAudio.load();
                         await globalAudio.play();
-                        document.getElementById('globalPlayIcon').className = 'fas fa-pause text-xs';
+                        if (requestId === currentPlayRequestId) {
+                            document.getElementById('globalPlayIcon').className = 'fas fa-pause text-xs';
+                        }
                         return;
                     } catch (fallbackErr) {
-                        console.error('Fallback audio play failed:', fallbackErr);
+                        if (requestId !== currentPlayRequestId || fallbackErr.name === 'AbortError') return;
                     }
                 }
-                document.getElementById('globalPlayIcon').className = 'fas fa-play text-xs';
-                showToast('Gagal memutar audio.');
+                if (requestId === currentPlayRequestId) {
+                    document.getElementById('globalPlayIcon').className = 'fas fa-play text-xs';
+                    showToast('Gagal memutar audio.');
+                }
             }
         }
 
@@ -1694,6 +1957,7 @@
         }
 
         function stopGlobalAudio() {
+            currentPlayRequestId++;
             try {
                 globalAudio.pause();
             } catch(e) {}
