@@ -85,6 +85,85 @@
         .pb-safe {
             padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0.5rem));
         }
+
+        /* Karaoke Highlight Styling */
+        .karaoke-ayat-active {
+            border-color: #f59e0b !important;
+            background-color: rgba(254, 243, 199, 0.45) !important;
+            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+        }
+        .dark .karaoke-ayat-active {
+            border-color: #fbbf24 !important;
+            background-color: rgba(245, 158, 11, 0.12) !important;
+            box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25);
+        }
+        .karaoke-word {
+            display: inline-block;
+            padding: 0 3px;
+            border-radius: 6px;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+        .karaoke-word-active {
+            background-color: #fde047;
+            color: #0f172a !important;
+        }
+        .dark .karaoke-word-active {
+            background-color: #fbbf24;
+            color: #0f172a !important;
+        }
+
+        /* iOS Smooth Inertia Scrolling & Momentum Animations */
+        html, body {
+            scroll-behavior: smooth;
+        }
+
+        .overflow-y-auto,
+        .overflow-x-auto,
+        #leftContentScroll,
+        #detailView > div > div {
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+            overscroll-behavior: auto;
+            transform: translateZ(0);
+            will-change: scroll-position;
+        }
+
+        /* Animasi Transisi Spring ala iOS */
+        @keyframes iosFadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 14px, 0) scale(0.985);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        #ayatContainer > div,
+        #surahGrid > div,
+        #juzList > div,
+        #asmaulGrid > div,
+        #doaGrid > div,
+        #prayerGrid > div {
+            animation: iosFadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+
+        #surahGrid > div:active,
+        #juzList > div:active,
+        #asmaulGrid > div:active,
+        #doaGrid > div:active,
+        #prayerGrid > div:active {
+            transform: scale(0.975);
+        }
+
+        #detailView,
+        #leftPanel,
+        #audioPlayerBar {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+            will-change: transform, opacity;
+        }
     </style>
 </head>
 <body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 h-screen font-sans transition-colors duration-200 overflow-hidden flex flex-col">
@@ -328,8 +407,8 @@
 
                 <!-- Scrollable Ayat Reading Canvas -->
                 <div class="flex-1 overflow-y-auto px-3 sm:px-6 md:px-8 py-4 sm:py-5 space-y-3.5 sm:space-y-4 max-w-5xl mx-auto w-full pb-32 md:pb-10">
-                    
-                    <div id="bismillahContainer" class="text-center py-4 sm:py-5 bg-gradient-to-r from-emerald-500/10 via-emerald-500/5 to-teal-500/10 dark:from-emerald-950/40 dark:to-teal-950/40 rounded-2xl border border-emerald-500/20 shadow-sm px-2">
+                    <div id="bismillahContainer" class="text-center py-4 sm:py-5 bg-gradient-to-r from-emerald-500/10 via-emerald-500/5 to-teal-500/10 dark:from-emerald-950/40 dark:to-teal-950/40 rounded-2xl border border-emerald-500/20 shadow-sm px-2 space-y-1.5">
+                        <p id="taawudzKaraoke" class="font-quran text-lg sm:text-xl md:text-2xl text-emerald-700/90 dark:text-emerald-400/90 tracking-wide transition-colors">أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ</p>
                         <p class="font-quran text-2xl sm:text-3xl md:text-4xl text-emerald-800 dark:text-emerald-300 tracking-wide">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
                     </div>
 
@@ -356,7 +435,7 @@
             </div>
         </div>
 
-        <audio id="globalAudio" onended="onAudioEnded()"></audio>
+        <audio id="globalAudio" onended="onAudioEnded()" ontimeupdate="updateKaraokeProgress()"></audio>
 
         <div class="flex items-center gap-1.5 shrink-0">
             <button onclick="togglePlayPauseGlobal()" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center hover:bg-amber-300 transition-colors shadow">
@@ -1728,7 +1807,7 @@
                         </div>
                     </div>
                     <p class="quran-text text-right text-slate-900 dark:text-slate-100 font-bold" style="font-size: ${currentFontSize}px;">
-                        ${ayat.teksArab}
+                        ${ayat.teksArab.split(/\s+/).map((word, wIdx) => `<span class="karaoke-word" data-ayat="${ayat.nomorAyat}" data-word="${wIdx}">${word}</span>`).join(' ')}
                     </p>
                     <p class="text-[11px] sm:text-xs md:text-sm text-emerald-700 dark:text-emerald-400 font-medium italic">${ayat.teksLatin}</p>
                     <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${ayat.teksIndonesia}</p>
@@ -1868,6 +1947,109 @@
         /* Audio Player */
         const globalAudio = document.getElementById('globalAudio');
         let currentPlayRequestId = 0;
+        let currentAudioMode = null; // 'full_surah' | 'single_ayat' | 'azan'
+        let autoNextSurahEnabled = true;
+        let currentPlayingAyatNo = null;
+        let lastActiveKaraokeAyat = null;
+        let lastActiveKaraokeWordKey = null;
+        let surahWordTimings = [];
+        let isSequentialFullSurah = false;
+        let currentAyatSeqIndex = 0;
+
+        function clearKaraokeHighlight() {
+            document.querySelectorAll('.karaoke-ayat-active').forEach(el => {
+                el.classList.remove('karaoke-ayat-active');
+            });
+            document.querySelectorAll('.karaoke-word-active').forEach(el => {
+                el.classList.remove('karaoke-word-active');
+            });
+            const taawudzEl = document.getElementById('taawudzKaraoke');
+            if (taawudzEl) {
+                taawudzEl.classList.remove('karaoke-word-active');
+            }
+            lastActiveKaraokeAyat = null;
+            lastActiveKaraokeWordKey = null;
+        }
+
+        function highlightKaraokeTarget(ayatNo, wordIdx) {
+            if (ayatNo === 0) {
+                const taawudzEl = document.getElementById('taawudzKaraoke');
+                if (taawudzEl && lastActiveKaraokeWordKey !== 'taawudz') {
+                    clearKaraokeHighlight();
+                    taawudzEl.classList.add('karaoke-word-active');
+                    lastActiveKaraokeWordKey = 'taawudz';
+                    taawudzEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+
+            const wordKey = `${ayatNo}-${wordIdx}`;
+            if (lastActiveKaraokeWordKey === wordKey) return;
+
+            if (lastActiveKaraokeAyat !== ayatNo) {
+                document.querySelectorAll('.karaoke-ayat-active').forEach(el => {
+                    el.classList.remove('karaoke-ayat-active');
+                });
+                const taawudzEl = document.getElementById('taawudzKaraoke');
+                if (taawudzEl) taawudzEl.classList.remove('karaoke-word-active');
+
+                const ayatRow = document.getElementById(`ayat-${ayatNo}`);
+                if (ayatRow) {
+                    ayatRow.classList.add('karaoke-ayat-active');
+                    ayatRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                lastActiveKaraokeAyat = ayatNo;
+            }
+
+            document.querySelectorAll('.karaoke-word-active').forEach(el => {
+                el.classList.remove('karaoke-word-active');
+            });
+            const wordEl = document.querySelector(`.karaoke-word[data-ayat="${ayatNo}"][data-word="${wordIdx}"]`);
+            if (wordEl) {
+                wordEl.classList.add('karaoke-word-active');
+            }
+            lastActiveKaraokeWordKey = wordKey;
+        }
+
+        function getArabicWordWeights(words) {
+            const weights = words.map(word => {
+                // Huruf dasar Arab tanpa tanda baca harakat kecil
+                const baseLetters = (word || '').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '').length;
+                // Bonus durasi untuk huruf mad (panjang) & tasydid
+                const longVowels = ((word || '').match(/[اويىٰٓ]/g) || []).length;
+                const shaddah = ((word || '').match(/\u0651/g) || []).length;
+                return Math.max(1.2, baseLetters * 1 + longVowels * 0.6 + shaddah * 0.5);
+            });
+            const total = weights.reduce((sum, w) => sum + w, 0) || 1;
+            let acc = 0;
+            return weights.map(w => {
+                const start = acc / total;
+                acc += w;
+                const end = acc / total;
+                return { start, end };
+            });
+        }
+
+        function updateKaraokeProgress() {
+            if (!globalAudio || !globalAudio.duration || !isFinite(globalAudio.duration)) return;
+            if (currentAudioMode === 'azan' || !currentSurahDetail) return;
+
+            const progress = Math.min(0.9999, Math.max(0, globalAudio.currentTime / globalAudio.duration));
+
+            if ((currentAudioMode === 'single_ayat' || currentAudioMode === 'full_surah_seq') && currentPlayingAyatNo) {
+                const ayatObj = currentSurahDetail.ayat.find(a => a.nomorAyat === currentPlayingAyatNo);
+                if (!ayatObj) return;
+                const words = (ayatObj.teksArab || '').trim().split(/\s+/).filter(Boolean);
+                if (words.length === 0) return;
+
+                const ranges = getArabicWordWeights(words);
+                let wordIdx = ranges.findIndex(r => progress >= r.start && progress < r.end);
+                if (wordIdx === -1) wordIdx = words.length - 1;
+
+                highlightKaraokeTarget(currentPlayingAyatNo, wordIdx);
+                return;
+            }
+        }
 
         async function playAudioSafely(primaryUrl, fallbackUrl = null) {
             if (!primaryUrl) {
@@ -1916,28 +2098,75 @@
                 formattedUrl = audioUrl.replace('http://', 'https://');
             }
             
+            isSequentialFullSurah = false;
+            currentAudioMode = 'single_ayat';
+            currentPlayingAyatNo = ayatNo;
+            clearKaraokeHighlight();
+            highlightKaraokeTarget(ayatNo, 0);
             playAudioSafely(formattedUrl);
             document.getElementById('audioPlayerBar').classList.remove('hidden');
             document.getElementById('playerTitle').innerText = `${currentSurahDetail ? currentSurahDetail.namaLatin : ''} • Ayat ${ayatNo}`;
             document.getElementById('playerSubtitle').innerText = `Syaikh Misyari Rasyid Al-Afasi`;
         }
 
+        function playAyatInSequence(index) {
+            if (!currentSurahDetail || !Array.isArray(currentSurahDetail.ayat)) return;
+            if (index >= currentSurahDetail.ayat.length) {
+                if (autoNextSurahEnabled) {
+                    playNextSurahAuto();
+                } else {
+                    clearKaraokeHighlight();
+                    document.getElementById('globalPlayIcon').className = 'fas fa-play text-xs';
+                }
+                return;
+            }
+
+            currentAyatSeqIndex = index;
+            const ayatObj = currentSurahDetail.ayat[index];
+            const rawUrl = (ayatObj.audio && (ayatObj.audio['05'] || Object.values(ayatObj.audio)[0])) || '';
+            const formattedUrl = rawUrl.startsWith('http://') ? rawUrl.replace('http://', 'https://') : rawUrl;
+
+            isSequentialFullSurah = true;
+            currentAudioMode = 'full_surah_seq';
+            currentPlayingAyatNo = ayatObj.nomorAyat;
+            clearKaraokeHighlight();
+            highlightKaraokeTarget(ayatObj.nomorAyat, 0);
+            playAudioSafely(formattedUrl);
+
+            document.getElementById('audioPlayerBar').classList.remove('hidden');
+            document.getElementById('playerTitle').innerText = `${currentSurahDetail.namaLatin} • Ayat ${ayatObj.nomorAyat}`;
+            document.getElementById('playerSubtitle').innerText = `Mode Karaoke Sinkron • Otomatis Lanjut`;
+        }
+
         function toggleFullSurahAudio() {
-            if (!currentSurahDetail || !currentSurahDetail.audioFull) {
+            if (!currentSurahDetail || !Array.isArray(currentSurahDetail.ayat) || currentSurahDetail.ayat.length === 0) {
                 showToast('Audio surah tidak tersedia.');
                 return;
             }
             
-            const fullUrl = currentSurahDetail.audioFull['05'] || Object.values(currentSurahDetail.audioFull)[0];
-            
-            if (globalAudio.src === fullUrl && !globalAudio.paused) {
+            if (isSequentialFullSurah && !globalAudio.paused) {
                 globalAudio.pause();
                 document.getElementById('globalPlayIcon').className = 'fas fa-play text-xs';
             } else {
-                playAudioSafely(fullUrl);
-                document.getElementById('audioPlayerBar').classList.remove('hidden');
-                document.getElementById('playerTitle').innerText = `Surah ${currentSurahDetail.namaLatin}`;
-                document.getElementById('playerSubtitle').innerText = `Lafadz Lengkap Surah`;
+                playAyatInSequence(0);
+            }
+        }
+
+        async function playNextSurahAuto() {
+            if (!currentSurahDetail) return;
+            const currentNo = Number(currentSurahDetail.nomor);
+            if (currentNo >= 114) {
+                showToast('Alhamdulillah, Khatam! Surah An-Nas selesai diputar.');
+                document.getElementById('globalPlayIcon').className = 'fas fa-play text-xs';
+                return;
+            }
+
+            const nextNo = currentNo + 1;
+            showToast(`Melanjutkan ke Surah No. ${nextNo}...`);
+            await openSurahDetail(nextNo);
+
+            if (currentSurahDetail && Array.isArray(currentSurahDetail.ayat) && currentSurahDetail.ayat.length > 0) {
+                playAyatInSequence(0);
             }
         }
 
@@ -1958,6 +2187,9 @@
 
         function stopGlobalAudio() {
             currentPlayRequestId++;
+            isSequentialFullSurah = false;
+            clearKaraokeHighlight();
+            currentPlayingAyatNo = null;
             try {
                 globalAudio.pause();
             } catch(e) {}
@@ -1965,7 +2197,18 @@
         }
 
         function closeAudioPlayer() { stopGlobalAudio(); }
-        function onAudioEnded() { document.getElementById('globalPlayIcon').className = 'fas fa-play text-xs'; }
+        function onAudioEnded() {
+            clearKaraokeHighlight();
+            if (currentAudioMode === 'full_surah_seq' && isSequentialFullSurah && currentSurahDetail) {
+                playAyatInSequence(currentAyatSeqIndex + 1);
+                return;
+            }
+            if (currentAudioMode === 'full_surah' && autoNextSurahEnabled && currentSurahDetail) {
+                playNextSurahAuto();
+                return;
+            }
+            document.getElementById('globalPlayIcon').className = 'fas fa-play text-xs';
+        }
 
         function copyText(txt, successMsg = 'Teks berhasil disalin!') {
             const textArea = document.createElement('textarea');
@@ -1976,13 +2219,14 @@
             document.body.appendChild(textArea);
             textArea.focus();
             textArea.select();
-
             try {
                 const successful = document.execCommand('copy');
                 if (successful) {
                     showToast(successMsg);
                 } else if (navigator.clipboard && navigator.clipboard.writeText) {
                     navigator.clipboard.writeText(txt).then(() => showToast(successMsg));
+                } else {
+                    showToast('Gagal menyalin teks.');
                 }
             } catch (err) {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
